@@ -16,9 +16,21 @@
         "build": {
           "builder": "@angular/build:application",
           "options": {
+            "loader": { ".woff2": "file" },
             "browser": "src/main.ts",
             "tsConfig": "tsconfig.app.json",
             "assets": [
+              {
+                "glob": "**/*",
+                "input": "node_modules/@arcgis/core/assets",
+                "output": "/assets/"
+                },
+                {
+                "glob": "**/*",
+                "input": "node_modules/@esri/calcite-components/dist/cdn/assets",
+                "output": "/assets/"
+                },
+
               {
                 "glob": "**/*",
                 "input": "public"
